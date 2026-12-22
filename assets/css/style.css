@@ -3,10 +3,19 @@
    ============================== */
 
 /* --- 全域 --- */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   padding-top: 56px; /* 補償 fixed-top navbar 高度 */
   background-color: #f8f9fa;
   color: #343a40;
+}
+
+/* 固定導覽列遮住錨點時的補償 */
+section[id] {
+  scroll-margin-top: 72px;
 }
 
 /* --- Hero 區塊 --- */

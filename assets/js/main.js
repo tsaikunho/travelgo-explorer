@@ -56,9 +56,12 @@ function applyFilters() {
    事件綁定
    ============================== */
 
-/* --- 搜尋框即時過濾 --- */
+/* --- 搜尋框即時過濾（輸入 / 按鈕 / Enter 鍵）--- */
 document.getElementById('searchInput').addEventListener('input', applyFilters);
 document.getElementById('searchBtn').addEventListener('click', applyFilters);
+document.getElementById('searchInput').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') applyFilters();
+});
 
 /* --- 類別篩選（事件委派）--- */
 document.getElementById('categoryFilter').addEventListener('click', function (e) {
