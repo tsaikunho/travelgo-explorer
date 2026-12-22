@@ -160,7 +160,15 @@ function renderModal(d) {
   document.getElementById('modalImage').alt = d.name;
   document.getElementById('destinationModalLabel').textContent = d.name;
   document.getElementById('modalRating').textContent = d.rating;
-  document.getElementById('modalAddress').textContent = d.address;
+  const addressEl = document.getElementById('modalAddress');
+  addressEl.innerHTML = '';
+  const mapLink = document.createElement('a');
+  mapLink.href = `https://www.google.com/maps/?q=${d.lat},${d.lng}`;
+  mapLink.target = '_blank';
+  mapLink.rel = 'noopener noreferrer';
+  mapLink.textContent = d.address;
+  mapLink.className = 'link-primary';
+  addressEl.appendChild(mapLink);
   document.getElementById('modalOpenHours').textContent = d.openHours;
   document.getElementById('modalDescription').textContent = d.description;
 
