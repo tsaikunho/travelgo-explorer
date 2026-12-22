@@ -99,6 +99,8 @@ function renderDestinations(list) {
       </div>
     </div>
   `).join('');
+
+  animateCards('#cardContainer .destination-card');
 }
 
 /* ---------- 收藏卡片（同結構，加「取消收藏」說明） ---------- */
@@ -278,4 +280,30 @@ function renderCityFilter(destinations) {
       ${city === 'all' ? '全部縣市' : city}
     </button>
   `).join('');
+}
+
+/* ==============================
+   GSAP 動畫（CDN 未載入時自動跳過）
+   ============================== */
+
+/* 景點卡片 stagger 淡入（每次渲染後呼叫）*/
+function animateCards(selector) {
+  if (typeof gsap === 'undefined') return;
+  gsap.from(selector, {
+    opacity: 0,
+    y: 40,
+    duration: 0.5,
+    stagger: 0.07,
+    ease: 'power2.out',
+    clearProps: 'all',
+  });
+}
+
+/* Hero 區塊進場（頁面首次載入時呼叫）*/
+function animateHero() {
+  if (typeof gsap === 'undefined') return;
+  const tl = gsap.timeline();
+  tl.from('.hero-section h1',          { opacity: 0, y: -30, duration: 0.7, ease: 'power3.out' })
+    .from('.hero-section .lead',        { opacity: 0, y: -15, duration: 0.6, ease: 'power3.out' }, '-=0.4')
+    .from('.hero-section .input-group', { opacity: 0, y: 20,  duration: 0.6, ease: 'power3.out' }, '-=0.3');
 }

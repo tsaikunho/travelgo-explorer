@@ -17,6 +17,7 @@ let currentDestination = null; // Modal 目前顯示的景點
    ============================== */
 
 async function init() {
+  animateHero();
   renderLoading();
 
   try {

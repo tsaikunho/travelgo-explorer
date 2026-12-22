@@ -51,7 +51,8 @@
 
 ## 四、使用技術與工具
 
-- **前端技術**：HTML5、CSS3、JavaScript（ES6+）、Bootstrap 5（CDN）、Bootstrap Icons（CDN）、Axios（CDN）
+- **前端技術**：HTML5、CSS3、JavaScript（ES6+）、Bootstrap 5（CDN）、Bootstrap Icons（CDN）、Axios（CDN）、**GSAP 3（CDN，進場動畫）**
+  - GSAP 使用位置：① Hero 區塊標題、副標、搜尋框依序淡入滑動（`animateHero()`，頁面首次載入觸發）；② 景點卡片清單 stagger 淡入（`animateCards()`，每次搜尋或篩選後觸發）
 - **開發與除錯工具**：VS Code（Live Server）、Chrome DevTools（F12）、Postman（Open-Meteo API 測試）
 - **版本控制與部署**：Git、GitHub、GitHub Pages
 
