@@ -11,6 +11,8 @@ let filteredList = [];      // 目前篩選後的景點
 let activeCategory = 'all'; // 目前選中的類別
 let activeCity = 'all';     // 目前選中的縣市
 let currentDestination = null; // Modal 目前顯示的景點
+let currentPage = 1;        // 目前分頁頁碼
+const PAGE_SIZE = 30;       // 每頁筆數
 
 /* ==============================
    開頁流程
@@ -49,7 +51,15 @@ function applyFilters() {
     return matchCategory && matchCity && matchKeyword;
   });
 
-  renderDestinations(filteredList);
+  currentPage = 1;
+  renderPage();
+}
+
+function renderPage() {
+  const start    = (currentPage - 1) * PAGE_SIZE;
+  const pageData = filteredList.slice(start, start + PAGE_SIZE);
+  renderDestinations(pageData);
+  renderPagination(filteredList.length, currentPage, PAGE_SIZE);
   renderStats(allDestinations.length, filteredList.length, getFavorites().length);
 }
 
@@ -190,6 +200,19 @@ document.getElementById('navFavorites').addEventListener('click', function (e) {
 /* --- 收藏頁「前往探索景點」按鈕 --- */
 document.getElementById('goExploreBtn').addEventListener('click', function () {
   showExploreSection();
+});
+
+/* --- 分頁導覽（事件委派）--- */
+document.getElementById('pagination').addEventListener('click', function (e) {
+  e.preventDefault();
+  const link = e.target.closest('a[data-page]');
+  if (!link) return;
+  const page = parseInt(link.dataset.page, 10);
+  const totalPages = Math.ceil(filteredList.length / PAGE_SIZE);
+  if (page < 1 || page > totalPages) return;
+  currentPage = page;
+  renderPage();
+  document.getElementById('exploreSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 /* --- Modal 關閉時重置天氣區塊（避免舊資料殘留）--- */

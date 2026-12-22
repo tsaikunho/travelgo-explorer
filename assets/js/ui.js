@@ -290,6 +290,51 @@ function renderCityFilter(destinations) {
   `).join('');
 }
 
+/* ---------- 分頁導覽列 ---------- */
+
+function getPageNumbers(current, total) {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = [1];
+  const left  = current - 2;
+  const right = current + 2;
+  if (left > 2)         pages.push('...');
+  for (let i = Math.max(2, left); i <= Math.min(total - 1, right); i++) pages.push(i);
+  if (right < total - 1) pages.push('...');
+  pages.push(total);
+  return pages;
+}
+
+function renderPagination(total, page, pageSize) {
+  const container  = document.getElementById('pagination');
+  const totalPages = Math.ceil(total / pageSize);
+
+  if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+  const pages   = getPageNumbers(page, totalPages);
+  const isFirst = page === 1;
+  const isLast  = page === totalPages;
+
+  let html = '<nav aria-label="景點分頁"><ul class="pagination justify-content-center flex-wrap mb-0">';
+
+  html += `<li class="page-item${isFirst ? ' disabled' : ''}">
+    <a class="page-link" href="#" data-page="${page - 1}">上一頁</a></li>`;
+
+  for (const p of pages) {
+    if (p === '...') {
+      html += '<li class="page-item disabled"><span class="page-link">…</span></li>';
+    } else {
+      html += `<li class="page-item${p === page ? ' active' : ''}">
+        <a class="page-link" href="#" data-page="${p}">${p}</a></li>`;
+    }
+  }
+
+  html += `<li class="page-item${isLast ? ' disabled' : ''}">
+    <a class="page-link" href="#" data-page="${page + 1}">下一頁</a></li>`;
+
+  html += '</ul></nav>';
+  container.innerHTML = html;
+}
+
 /* ==============================
    GSAP 動畫（CDN 未載入時自動跳過）
    ============================== */
