@@ -12,7 +12,7 @@ let activeCategory = 'all'; // 目前選中的類別
 let activeCity = 'all';     // 目前選中的縣市
 let currentDestination = null; // Modal 目前顯示的景點
 let currentPage = 1;        // 目前分頁頁碼
-const PAGE_SIZE = 30;       // 每頁筆數
+const PAGE_SIZE = 18;       // 每頁筆數
 
 /* ==============================
    開頁流程
