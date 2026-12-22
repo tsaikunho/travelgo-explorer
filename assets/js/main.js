@@ -14,6 +14,25 @@ let currentDestination = null; // Modal 目前顯示的景點
 let currentPage = 1;        // 目前分頁頁碼
 const PAGE_SIZE = 18;       // 每頁筆數
 
+let userLat = null;         // 距離排序基準緯度
+let userLng = null;         // 距離排序基準經度
+let sortByDistance = false; // 是否啟用距離排序
+
+/* 22 縣市中心座標（距離排序「指定縣市」用）*/
+const CITY_CENTERS = {
+  '台北市': [25.0330, 121.5654], '新北市': [25.0169, 121.4627],
+  '基隆市': [25.1276, 121.7392], '桃園市': [24.9936, 121.3010],
+  '新竹市': [24.8138, 120.9675], '新竹縣': [24.8387, 121.0177],
+  '苗栗縣': [24.5602, 120.8214], '台中市': [24.1477, 120.6736],
+  '彰化縣': [24.0518, 120.5161], '南投縣': [23.9609, 120.9718],
+  '雲林縣': [23.7092, 120.4313], '嘉義市': [23.4800, 120.4491],
+  '嘉義縣': [23.4518, 120.2554], '台南市': [22.9999, 120.2269],
+  '高雄市': [22.6273, 120.3014], '屏東縣': [22.5519, 120.5487],
+  '宜蘭縣': [24.6941, 121.7378], '花蓮縣': [23.9871, 121.6015],
+  '台東縣': [22.7972, 121.0712], '澎湖縣': [23.5711, 119.5793],
+  '金門縣': [24.4493, 118.3765], '連江縣': [26.1605, 119.9517],
+};
+
 /* ==============================
    開頁流程
    ============================== */
@@ -26,6 +45,7 @@ async function init() {
     allDestinations = await fetchDestinations();
 
     renderCityFilter(allDestinations);
+    renderCitySelectOptions(CITY_CENTERS);
     applyFilters();
     renderStats(allDestinations.length, filteredList.length, getFavorites().length);
     updateNavFavBadge(getFavorites().length);
@@ -55,9 +75,46 @@ function applyFilters() {
   renderPage();
 }
 
+/* Haversine 公式：兩點球面距離（km）*/
+function haversine(lat1, lng1, lat2, lng2) {
+  const R    = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a    = Math.sin(dLat / 2) ** 2
+             + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180)
+             * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function getSortedList(list) {
+  if (!sortByDistance || userLat === null) return list;
+  return [...list]
+    .map(d => ({ ...d, distance: haversine(userLat, userLng, d.lat, d.lng) }))
+    .sort((a, b) => a.distance - b.distance);
+}
+
+function setDistanceOrigin(lat, lng, label) {
+  userLat = lat;
+  userLng = lng;
+  sortByDistance = true;
+  document.getElementById('distanceBadge').textContent = `📍 ${label}`;
+  document.getElementById('distanceBadge').classList.remove('d-none');
+  document.getElementById('clearDistanceBtn').classList.remove('d-none');
+}
+
+function clearDistanceSort() {
+  userLat = null;
+  userLng = null;
+  sortByDistance = false;
+  document.getElementById('distanceBadge').classList.add('d-none');
+  document.getElementById('clearDistanceBtn').classList.add('d-none');
+  document.getElementById('citySelect').value = '';
+}
+
 function renderPage() {
   const start    = (currentPage - 1) * PAGE_SIZE;
-  const pageData = filteredList.slice(start, start + PAGE_SIZE);
+  const sorted   = getSortedList(filteredList);
+  const pageData = sorted.slice(start, start + PAGE_SIZE);
   renderDestinations(pageData);
   renderPagination(filteredList.length, currentPage, PAGE_SIZE);
   renderStats(allDestinations.length, filteredList.length, getFavorites().length);
@@ -200,6 +257,48 @@ document.getElementById('navFavorites').addEventListener('click', function (e) {
 /* --- 收藏頁「前往探索景點」按鈕 --- */
 document.getElementById('goExploreBtn').addEventListener('click', function () {
   showExploreSection();
+});
+
+/* --- 距離排序：目前位置 --- */
+document.getElementById('locateBtn').addEventListener('click', function () {
+  if (!navigator.geolocation) {
+    alert('您的瀏覽器不支援定位功能');
+    return;
+  }
+  this.disabled = true;
+  this.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>定位中…';
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      setDistanceOrigin(pos.coords.latitude, pos.coords.longitude, '目前位置');
+      currentPage = 1;
+      renderPage();
+      this.disabled = false;
+      this.innerHTML = '<i class="bi bi-geo-alt-fill me-1"></i>目前位置';
+    },
+    () => {
+      alert('無法取得位置，請確認已允許定位權限。');
+      this.disabled = false;
+      this.innerHTML = '<i class="bi bi-geo-alt-fill me-1"></i>目前位置';
+    },
+    { timeout: 10000 }
+  );
+});
+
+/* --- 距離排序：指定縣市 --- */
+document.getElementById('citySelect').addEventListener('change', function () {
+  const city = this.value;
+  if (!city) return;
+  const [lat, lng] = CITY_CENTERS[city];
+  setDistanceOrigin(lat, lng, city);
+  currentPage = 1;
+  renderPage();
+});
+
+/* --- 清除距離排序 --- */
+document.getElementById('clearDistanceBtn').addEventListener('click', function () {
+  clearDistanceSort();
+  currentPage = 1;
+  renderPage();
 });
 
 /* --- 分頁導覽（事件委派）--- */

@@ -67,7 +67,17 @@ function renderDestinations(list) {
     return;
   }
 
-  container.innerHTML = list.map(d => `
+  container.innerHTML = list.map(d => {
+    const distHtml = d.distance !== undefined
+      ? `<p class="card-text small text-primary mb-1">
+           <i class="bi bi-signpost-split me-1"></i>${
+             d.distance < 1
+               ? Math.round(d.distance * 1000) + ' m'
+               : d.distance.toFixed(1) + ' km'
+           }
+         </p>`
+      : '';
+    return `
     <div class="col-12 col-md-6 col-xl-4">
       <div class="card h-100 destination-card shadow-sm" data-id="${d.id}">
         <div class="card-img-wrapper">
@@ -88,6 +98,7 @@ function renderDestinations(list) {
           <p class="card-text small text-muted mb-2">
             <i class="bi bi-geo-alt me-1"></i>${d.address}
           </p>
+          ${distHtml}
           <p class="card-text small description-text flex-grow-1">${d.description}</p>
           <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
             <span class="small">${renderStars(d.rating)} <span class="text-muted">${d.rating}</span></span>
@@ -97,8 +108,8 @@ function renderDestinations(list) {
           </div>
         </div>
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 
   animateCards('#cardContainer .destination-card');
 }
@@ -288,6 +299,14 @@ function renderCityFilter(destinations) {
       ${city === 'all' ? '全部縣市' : city}
     </button>
   `).join('');
+}
+
+/* ---------- 距離排序縣市下拉選單 ---------- */
+
+function renderCitySelectOptions(cityCenters) {
+  const sel = document.getElementById('citySelect');
+  const opts = Object.keys(cityCenters).map(c => `<option value="${c}">${c}</option>`).join('');
+  sel.innerHTML = '<option value="">指定縣市…</option>' + opts;
 }
 
 /* ---------- 分頁導覽列 ---------- */

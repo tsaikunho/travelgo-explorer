@@ -141,6 +141,21 @@
             <button type="button" class="btn btn-sm btn-success active" data-city="all">全部縣市</button>
           </div>
         </div>
+
+        <!-- 距離排序列 -->
+        <div class="d-flex flex-wrap align-items-center gap-2 mt-2" id="distanceSortRow">
+          <small class="text-muted fw-semibold">距離排序</small>
+          <button type="button" class="btn btn-sm btn-outline-secondary" id="locateBtn">
+            <i class="bi bi-geo-alt-fill me-1"></i>目前位置
+          </button>
+          <select class="form-select form-select-sm w-auto" id="citySelect" aria-label="指定縣市排序">
+            <option value="">指定縣市…</option>
+          </select>
+          <span class="badge bg-primary d-none" id="distanceBadge"></span>
+          <button type="button" class="btn btn-sm btn-outline-danger d-none" id="clearDistanceBtn">
+            <i class="bi bi-x-circle me-1"></i>清除
+          </button>
+        </div>
       </div>
 
       <!-- --- 景點卡片列表 --- -->
