@@ -2,7 +2,7 @@
 
 > 探索台灣精選景點、即時查詢天氣，用收藏清單整理你的理想行程。
 
-- **線上網址**：https://（部署後補上 GitHub Pages 網址）
+- **線上網址**：https://tsaikunho.github.io/travelgo-explorer/
 
 ---
 
@@ -85,7 +85,7 @@ travelgo-explorer/
 
 1. 下載或 Clone 本專案：
    ```bash
-   git clone https://github.com/（你的帳號）/travelgo-explorer.git
+   git clone https://github.com/tsaikunho/travelgo-explorer.git
    ```
 2. 以 VS Code 開啟專案資料夾
 3. 右鍵點選 `index.html` → 選擇 **Open with Live Server**（需安裝 Live Server 擴充套件）
