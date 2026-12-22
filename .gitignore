@@ -1,0 +1,44 @@
+# ==============================
+# TravelGo Explorer - .gitignore
+# 純前端專案（無 Node.js / npm）
+# ==============================
+
+# --- 機密檔（即使本專案免 Key，養成習慣）---
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets.json
+
+# --- macOS 系統檔 ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# --- Windows 系統檔 ---
+desktop.ini
+$RECYCLE.BIN/
+
+# --- VS Code 編輯器設定（個人設定不上傳）---
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# --- 暫存 / 測試用檔案 ---
+*.log
+*.tmp
+*.bak
+
+# --- 截圖暫存（上傳前手動加進 assets/images/）---
+# assets/images/preview.png  ← 這行不要取消，截圖要上傳！
+
+# --- docs 資料夾（課程參考手冊，不需部署）---
+docs/
+
+# --- 課程作業說明資料夾（非作品程式碼）---
+HW*/
+
+# --- 草稿規格文件 ---
+PRD2.md

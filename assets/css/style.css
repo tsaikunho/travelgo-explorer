@@ -1,0 +1,169 @@
+/* ==============================
+   TravelGo Explorer - 自訂樣式
+   ============================== */
+
+/* --- 全域 --- */
+body {
+  padding-top: 56px; /* 補償 fixed-top navbar 高度 */
+  background-color: #f8f9fa;
+  color: #343a40;
+}
+
+/* --- Hero 區塊 --- */
+.hero-section {
+  min-height: 400px;
+  background: linear-gradient(135deg, #1a3c5e 0%, #0d6efd 60%, #0dcaf0 100%);
+  padding: 80px 0 60px;
+}
+
+.hero-section h1 {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 搜尋框整合 */
+.hero-section .input-group {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* --- 篩選列 --- */
+.filter-bar {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.filter-bar .btn-group {
+  gap: 4px;
+  row-gap: 6px;
+}
+
+/* --- 景點卡片 --- */
+.destination-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.destination-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 卡片圖片固定高度 */
+.card-img-wrapper {
+  height: 180px;
+  overflow: hidden;
+  background-color: #dee2e6;
+}
+
+.card-img-wrapper img,
+.destination-card .card-img-top {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.destination-card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+/* 描述文字限制行數 */
+.description-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #6c757d;
+}
+
+/* 收藏按鈕（卡片內） */
+.favorite-btn {
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.favorite-btn.is-favorited {
+  color: #dc3545 !important;
+  background-color: #fff0f0;
+  border-color: #dc3545;
+}
+
+.favorite-btn.is-favorited .bi-heart::before {
+  content: "\f415"; /* Bootstrap Icons: heart-fill */
+}
+
+/* --- Modal --- */
+.modal-img-wrapper {
+  overflow: hidden;
+  max-height: 280px;
+}
+
+.modal-img {
+  object-fit: cover;
+  width: 100%;
+  height: 280px;
+}
+
+.favorite-btn-modal {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.15s ease;
+}
+
+.favorite-btn-modal.is-favorited {
+  background-color: #fff0f0;
+  color: #dc3545 !important;
+}
+
+/* 天氣數值文字 */
+.x-small {
+  font-size: 0.7rem;
+}
+
+/* --- 統計摘要 --- */
+#statsRow .card {
+  border-radius: 0.5rem;
+}
+
+/* --- 收藏空狀態 --- */
+#favEmptyState,
+#emptyState {
+  color: #adb5bd;
+}
+
+/* --- 頁尾 --- */
+footer {
+  font-size: 0.8rem;
+}
+
+/* --- RWD 微調 --- */
+@media (max-width: 576px) {
+  .hero-section {
+    min-height: 320px;
+    padding: 60px 0 40px;
+  }
+
+  .hero-section h1 {
+    font-size: 1.75rem;
+  }
+
+  .filter-bar .btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  #statsRow .fs-2 {
+    font-size: 1.3rem !important;
+  }
+}
